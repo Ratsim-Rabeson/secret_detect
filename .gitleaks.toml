@@ -1,0 +1,25 @@
+# Gitleaks config: keep all ~200 built-in rules, add your own allowlist.
+# Docs: https://github.com/gitleaks/gitleaks#configuration
+title = "project secret scan"
+
+[extend]
+useDefault = true
+
+# Paths / values that are known to be safe. Keep this list short and reviewed.
+[[allowlists]]
+description = "Test fixtures, lock files and generated docs"
+paths = [
+  '''(^|/)(test|tests|__tests__|spec|fixtures?)/.*\.(json|ya?ml|txt)$''',
+  '''(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|poetry\.lock|go\.sum)$''',
+  '''(^|/)gl-secret-report/''',
+]
+regexes = [
+  '''(?i)example|dummy|changeme|placeholder|your[_-]?api[_-]?key''',
+]
+
+# Example of a custom rule for an internal token format (edit or delete):
+# [[rules]]
+# id = "acme-internal-token"
+# description = "ACME internal API token"
+# regex = '''acme_[a-z0-9]{32}'''
+# keywords = ["acme_"]
